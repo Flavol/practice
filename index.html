@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MysteryGame - Магазин игр</title>
+    <script src="animation.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="theme-switcher">
+        <button class="theme-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mask"></i>
+                    <span>MysteryGame</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="#">Магазин</a></li>
+                        <li><a href="#">Категории</a></li>
+                        <li><a href="#">Акции</a></li>
+                        <li><a href="#">Новости</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="typing-container">
+                    <h1 class="typing-text" id="animatedText"></h1>
+                </div>
+                <p>Раскройте тайны игрового мира с MysteryGame. Эксклюзивные игры, загадочные сюжеты и незабываемые приключения ждут вас!</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Найти загадочную игру...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Загадочные категории</h2>
+            <div class="categories">
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Тайны и Загадки</h3>
+                        <p>Раскройте секреты и решите головоломки</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Мистические RPG</h3>
+                        <p>Погрузитесь в загадочные миры</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Хоррор-тайны</h3>
+                        <p>Ужасающие секреты и мистика</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Головоломки</h3>
+                        <p>Испытайте свой интеллект</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Games -->
+    <section class="section" style="background-color: var(--bg-primary);">
+        <div class="container">
+            <h2 class="section-title">Загадочные игры</h2>
+            <div class="games">
+                <div class="game-card">
+                    <div class="game-img">
+                        <i class="fas fa-mask"></i>
+                        <div class="game-badge">-30%</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title" id="Shadow Enigma">Shadow Enigma</h3>
+                        <div class="game-info">
+                            <span>Тайна, Приключения</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">$39.99</span>
+                                <span class="old-price">$59.99</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-img">
+                        <i class="fas fa-eye"></i>
+                        <div class="game-badge">Новинка</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">The Lost Prophecy</h3>
+                        <div class="game-info">
+                            <span>Мистика, RPG</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">$49.99</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-img">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Cryptic Chambers</h3>
+                        <div class="game-info">
+                            <span>Головоломка, Приключения</span>
+                            <span><i class="fas fa-star"></i> 4.5</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">$29.99</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-img">
+                        <i class="fas fa-scroll"></i>
+                        <div class="game-badge">Хит</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Ancient Secrets</h3>
+                        <div class="game-info">
+                            <span>Тайна, Исторический</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">$44.99</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Раскройте тайну первыми!</h2>
+            <p>Подпишитесь на рассылку и получайте эксклюзивный доступ к загадочным играм и специальным предложениям</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Ваш email">
+                <button>Подписаться</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MysteryGame</h3>
+                    <p>Откройте мир загадочных игр и неразгаданных тайн. Присоединяйтесь к нашему сообществу любителей мистики и головоломок!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Все игры</a></li>
+                        <li><a href="#">Новые релизы</a></li>
+                        <li><a href="#">Предзаказы</a></li>
+                        <li><a href="#">Скидки</a></li>
+                        <li><a href="#">Бесплатные игры</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Возвраты</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">Связаться с нами</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>О компании</h3>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                        <li><a href="#">Пресса</a></li>
+                        <li><a href="#">Блог</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MysteryGame. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
