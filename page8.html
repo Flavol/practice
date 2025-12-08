@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient Secrets - Магазин игр</title>
+    <script src="animation.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="theme-switcher">
+        <button class="theme-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mask"></i>
+                    <span>MysteryGame</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="magazine.html">Магазин</a></li>
+                        <li><a href="categories.html">Категории</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section игры -->
+<section class="game-hero">
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-poster">
+                <div class="poster-container" id="posterContainer">
+                    <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Elden Ring"
+                         class="poster-image">
+                    <div class="poster-overlay">
+                        <button class="play-btn" id="playTrailerBtn">
+                            <i class="fas fa-play"></i>
+                            <span>Смотреть трейлер</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="poster-hint">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Нажмите на изображение для просмотра видео</span>
+                </div>
+            </div>
+            <div class="game-info">
+                <h1 class="game-title">Elden Ring</h1>
+                <p class="game-subtitle">Игра 2023. Новое фэнтезийное действие</p>
+                
+                <div class="game-rating-large">
+                    <i class="fas fa-star"></i>
+                    <span>4.9/5.0</span>
+                    <span class="rating-count">(11,158 отзывов)</span>
+                </div>
+                
+                <div class="game-meta">
+                    <div class="game-meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>RPG, Экшен, Фэнтези</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Дата выхода: 20 января 2023</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Разработчик: FromSoftware</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Платформы: PC, PS4, PS5, Xbox One, Xbox Series X/S</span>
+                    </div>
+                </div>
+                
+                <div class="game-description">
+                    <p>Поднимитесь, оскверненный, и будьте ведомы благодатью к Кольцу Элден в Землях Междуземия. Проложите свой путь через огромный и эпический мир.</p>
+                </div>
+                
+                <div class="game-price-section">
+                    <div class="game-price-large">
+                        <div>
+                            <span class="price-main">2 000 ₽</span>
+                            <span class="price-old">3 500 ₽</span>
+                            <span class="price-discount">-19%</span>
+                        </div>
+                        <div class="game-meta-item">
+                            <i class="fas fa-download"></i>
+                            <span>~26 GB</span>
+                        </div>
+                    </div>
+                    <p class="game-note">Версия включает все обновления до версии 1.10</p>
+                    
+                    <div class="game-actions">
+                        <button class="btn btn-primary btn-lg">
+                            <i class="fas fa-shopping-cart"></i>
+                            В корзину
+                        </button>
+                        <button class="btn btn-wishlist">
+                            <i class="far fa-heart"></i>
+                            В избранное
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-gift"></i>
+                            Подарить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="video-modal" id="videoModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="video-container">
+            <div class="video-player" id="videoPlayer">
+                <div class="video-placeholder">
+                    <p>Загрузка видео...</p>
+                </div>
+            </div>
+        </div>
+        <div class="video-info">
+            <h3>Геймплей Ancient Secrets</h3>
+            <div class="video-options">
+                <button class="video-option active" data-video="trailer">Трейлер</button>
+                <button class="video-option" data-video="gameplay">Геймплей</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <section class="game-content">
+        <div class="game-container">
+            <div class="game-tabs">
+                <button class="tab-btn active" data-tab="description">Описание</button>
+                <button class="tab-btn" data-tab="requirements">Системные требования</button>
+                <button class="tab-btn" data-tab="screenshots">Скриншоты</button>
+                <button class="tab-btn" data-tab="reviews">Отзывы</button>
+                <button class="tab-btn" data-tab="dlc">DLC</button>
+            </div>
+            
+            <div class="tab-content active" id="description">
+                <div class="game-description">
+                    <h2>О игре</h2>
+                    <p>Ancient Secrets — это новая фэнтезийная игра в жанре action/RPG от Hidetaka Miyazaki, создателя серии Dark Souls, и Джорджа Р. Р. Мартина, автора бестселлера "Песнь Льда и Огня". Игра перенесет вас в мир Земли Междуземия, где вы будете исследовать огромные открытые поля, темные подземелья и величественные замки.</p>
+                    
+                    <h3>Особенности игры</h3>
+                    <div class="game-features">
+                        <div class="feature-item">
+                            <h4>Огромный открытый мир</h4>
+                            <p>Исследуйте Земли Междуземия, мир эпических масштабов, объединенный в одно целое. Путешествуйте пешком или верхом на лошади, один или в онлайн-режиме с другими игроками.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Создайте своего персонажа</h4>
+                            <p>Определите не только внешность своего персонажа, но и его оружие, доспехи и магию. Развивайте персонажа по своему усмотрению, чтобы создать свой уникальный стиль игры.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Эпическая история</h4>
+                            <p>Погрузитесь в мир, где истории переплетаются, а персонажи имеют свои собственные уникальные мотивы. Почувствуйте масштаб и драму мифа, созданного Хидетакой Миядзаки и Джорджем Р. Р. Мартином.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Динамичные бои</h4>
+                            <p>Борьба за выживание в хардкорном стиле, характерном для FromSoftware. Используйте разнообразные виды оружия, магию и тактики, чтобы победить могущественных врагов и боссов.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Сюжет</h3>
+                    <p>Кольцо Элден, источник Эрдтривы, было разрушено. Его осколки, Великие Руны, были разбросаны по Землям Междуземия. Проложите свой путь через опасные земли, сразитесь с легендарными существами, освободитесь от проклятия оскверненного и восстановите Кольцо Элден, чтобы стать Повелителем Кольца.</p>
+                    
+                    <div class="system-requirements">
+                        <h3>Включает:</h3>
+                        <ul>
+                            <li>Основная игра Ancient Secrets</li>
+                            <li>Все бесплатные обновления и патчи</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Системные требования -->
+            <div class="tab-content" id="requirements">
+                <h2>Системные требования</h2>
+                <div class="requirements-grid">
+                    <div class="requirements-category">
+                        <h4>Минимальные требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 10 (64-bit)</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core i5-8400 или AMD Ryzen 3 3300X</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">8 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">NVIDIA GeForce GTX 1060 3GB или AMD Radeon RX 580 4GB</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">26 GB SSD</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirements-category">
+                        <h4>Рекомендуемые требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 10/11 (64-bit)</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core i7-8700K или AMD Ryzen 5 3600X</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">16 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">NVIDIA GeForce GTX 1070 8GB или AMD Radeon RX VEGA 56 8GB</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">26 GB SSD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Скриншоты -->
+            <div class="tab-content" id="screenshots">
+                <h2>Скриншоты</h2>
+                <div class="screenshots">
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Открытый мир">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Бой с боссом">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1511376777868-611b54f68947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Подземелья">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Персонажи">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Отзывы -->
+            <div class="tab-content" id="reviews">
+                <div class="reviews-section">
+                    <h2>Отзывы игроков</h2>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">ИС</div>
+                                <div>
+                                    <div class="user-name">Иван Сидоров</div>
+                                    <div class="review-date">20 марта 2025</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Шедевр! Более 45 часов игры и до сих пор нахожу новые локации и секреты. Открытый мир просто огромный, каждый уголок проработан с любовью. Графика потрясающая, музыка незабываемая. Игра года по праву!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">ЕК</div>
+                                <div>
+                                    <div class="user-name">Екатерина Кузнецова</div>
+                                    <div class="review-date">12 февраля 2025</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Сложная, но невероятно вознаграждающая игра. Мир настолько живой и атмосферный, что забываешь о времени. Боссы эпичные, лор глубокий, геймплей разнообразный. Лучшая игра от FromSoftware на сегодняшний день.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-comment"></i>
+                        Показать все 11,158 отзывов
+                    </button>
+                </div>
+            </div>
+            
+            <!-- DLC -->
+            <div class="tab-content" id="dlc">
+                <h2>Дополнения</h2>
+                <div class="game-features">
+                    <div class="feature-item">
+                        <h4>Shadow of Ancient Secrets</h4>
+                        <p>Огромное сюжетное дополнение с новым миром, боссами, оружием и магией. Более 40 часов нового контента.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">1 999 ₽</span>
+                            <button class="btn btn-primary btn-sm">Предзаказ</button>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Ancient Secrets:dark lage</h4>
+                        <p>Бесплатное обновление, добавляющее арены для PvP-боев с новыми режимами и правилами.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">Бесплатно</span>
+                            <button class="btn btn-primary btn-sm">Скачать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Похожие игры -->
+    <section class="related-games">
+        <div class="game-container">
+            <h2>Похожие игры</h2>
+            <div class="games-carousel">
+                <!-- Карточка похожей игры 1 -->
+                <div class="game-card" onclick="window.location.href='page1.html'">
+                    <div class="game-img">
+                        <i class="fas fa-crown"></i>
+                        <div class="game-badge">-49%</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>The Witcher 3</h3>
+                        <div class="game-info">
+                            <span>RPG, Фэнтези</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">1 799 ₽</span>
+                                <span class="old-price">3 499 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 2 -->
+                <div class="game-card" onclick="window.location.href='page3.html'">
+                    <div class="game-img">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3>Dark Souls III</h3>
+                        <div class="game-info">
+                            <span>RPG, Сложная</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">1 999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 3 -->
+                <div class="game-card" onclick="window.location.href='page9.html'">
+                    <div class="game-img">
+                        <i class="fas fa-bug"></i>
+                        <div class="game-badge">-30%</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>Hollow Knight</h3>
+                        <div class="game-info">
+                            <span>Метроидвания</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">699 ₽</span>
+                                <span class="old-price">999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MysteryGame</h3>
+                    <p>Откройте мир загадочных игр и неразгаданных тайн. Присоединяйтесь к нашему сообществу любителей мистики и головоломок!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Все игры</a></li>
+                        <li><a href="#">Новые релизы</a></li>
+                        <li><a href="#">Предзаказы</a></li>
+                        <li><a href="#">Скидки</a></li>
+                        <li><a href="#">Бесплатные игры</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Возвраты</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">Связаться с нами</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>О компании</h3>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                        <li><a href="#">Пресса</a></li>
+                        <li><a href="#">Блог</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MysteryGame. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+
+        // Проверяем сохраненную тему
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        // Обработчик клика
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Управление табами
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Убираем активный класс у всех кнопок и контента
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Добавляем активный класс текущей кнопке и соответствующему контенту
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Модальное окно для видео
+        const posterContainer = document.getElementById('posterContainer');
+        const videoModal = document.getElementById('videoModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const videoPlayer = document.getElementById('videoPlayer');
+
+        posterContainer.addEventListener('click', () => {
+            videoModal.style.display = 'block';
+            // Здесь можно загрузить реальное видео
+            videoPlayer.innerHTML = `
+                <iframe width="100%" height="100%" 
+                        src="https://www.youtube.com/embed/E3Huy2cdih0" 
+                        title="Elden Ring Трейлер" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>`;
+        });
+
+        modalOverlay.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+
+        function closeModal() {
+            videoModal.style.display = 'none';
+            // Останавливаем видео при закрытии
+            const iframe = videoPlayer.querySelector('iframe');
+            if (iframe) {
+                iframe.src = iframe.src;
+            }
+        }
+
+        // Переключение вариантов видео
+        document.querySelectorAll('.video-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.video-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                const videoType = option.getAttribute('data-video');
+                if (videoType === 'trailer') {
+                    videoPlayer.innerHTML = `
+                        <iframe width="100%" height="100%" 
+                                src="https://www.youtube.com/embed/E3Huy2cdih0" 
+                                title="Elden Ring Трейлер" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>`;
+                } else if (videoType === 'gameplay') {
+                    videoPlayer.innerHTML = `
+                        <iframe width="100%" height="100%" 
+                                src="https://www.youtube.com/embed/OT8if6DXOFQ" 
+                                title="Elden Ring Геймплей" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

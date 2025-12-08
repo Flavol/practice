@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Souls III - Магазин игр</title>
+    <script src="animation.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="theme-switcher">
+        <button class="theme-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mask"></i>
+                    <span>MysteryGame</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="magazine.html">Магазин</a></li>
+                        <li><a href="categories.html">Категории</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section игры -->
+<section class="game-hero">
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-poster">
+                <div class="poster-container" id="posterContainer">
+                    <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Dark Souls III"
+                         class="poster-image">
+                    <div class="poster-overlay">
+                        <button class="play-btn" id="playTrailerBtn">
+                            <i class="fas fa-play"></i>
+                            <span>Смотреть трейлер</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="poster-hint">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Нажмите на изображение для просмотра видео</span>
+                </div>
+            </div>
+            <div class="game-info">
+                <h1 class="game-title">Dark Souls III</h1>
+                <p class="game-subtitle">Финальная глава культовой серии экшен-RPG в темном фэнтезийном сеттинге</p>
+                
+                <div class="game-rating-large">
+                    <i class="fas fa-star"></i>
+                    <span>4.7/5.0</span>
+                    <span class="rating-count">(56,892 отзывов)</span>
+                </div>
+                
+                <div class="game-meta">
+                    <div class="game-meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>RPG, Экшен, Фэнтези</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Дата выхода: 12 апреля 2016</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Разработчик: FromSoftware</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Платформы: PC, PS4, Xbox One</span>
+                    </div>
+                </div>
+                
+                <div class="game-description">
+                    <p>Огни угасают по всему Лордрану. Только эмбера, повелитель пепла, может бросить вызов проклятию и восстановить порядок в мире.</p>
+                </div>
+                
+                <div class="game-price-section">
+                    <div class="game-price-large">
+                        <div>
+                            <span class="price-main">1 999 ₽</span>
+                            <span class="price-old">2 499 ₽</span>
+                            <span class="price-discount">-20%</span>
+                        </div>
+                        <div class="game-meta-item">
+                            <i class="fas fa-download"></i>
+                            <span>~25 GB</span>
+                        </div>
+                    </div>
+                    <p class="game-note">Версия включает оба DLC: Ashes of Ariandel и The Ringed City</p>
+                    
+                    <div class="game-actions">
+                        <button class="btn btn-primary btn-lg">
+                            <i class="fas fa-shopping-cart"></i>
+                            В корзину
+                        </button>
+                        <button class="btn btn-wishlist">
+                            <i class="far fa-heart"></i>
+                            В избранное
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-gift"></i>
+                            Подарить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="video-modal" id="videoModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="video-container">
+            <div class="video-player" id="videoPlayer">
+                <div class="video-placeholder">
+                    <p>Загрузка видео...</p>
+                </div>
+            </div>
+        </div>
+        <div class="video-info">
+            <h3>Геймплей Dark Souls III</h3>
+            <div class="video-options">
+                <button class="video-option active" data-video="trailer">Трейлер</button>
+                <button class="video-option" data-video="bossfight">Бой с боссом</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <section class="game-content">
+        <div class="game-container">
+            <div class="game-tabs">
+                <button class="tab-btn active" data-tab="description">Описание</button>
+                <button class="tab-btn" data-tab="requirements">Системные требования</button>
+                <button class="tab-btn" data-tab="screenshots">Скриншоты</button>
+                <button class="tab-btn" data-tab="reviews">Отзывы</button>
+                <button class="tab-btn" data-tab="dlc">DLC</button>
+            </div>
+            
+            <div class="tab-content active" id="description">
+                <div class="game-description">
+                    <h2>О игре</h2>
+                    <p>Dark Souls III продолжает традицию эпических приключений и сложных испытаний, которые сделали серию знаменитой. Игра предлагает новые локации, оружие и заклинания, а также улучшенную боевую систему, сохраняя при этом дух оригинала. Это финальная глава в трилогии, которая завершает историю мира, где огонь угасает.</p>
+                    
+                    <h3>Особенности игры</h3>
+                    <div class="game-features">
+                        <div class="feature-item">
+                            <h4>Усовершенствованная боевая система</h4>
+                            <p>Новая механика боевых искусств позволяет использовать уникальные атаки для каждого типа оружия. Более динамичные и разнообразные бои с улучшенной анимацией и отзывчивостью.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Эпический мир</h4>
+                            <p>Путешествуйте по обширным и взаимосвязанным локациям, от величественных замков до мрачных подземелий. Каждая зона имеет свою уникальную атмосферу, историю и опасности.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Сложность и награда</h4>
+                            <p>Классическая сложность Dark Souls с идеальным балансом между наказанием за ошибки и чувством достижения после победы над трудностями. Каждая победа над боссом - настоящий триумф.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Мультиплеер</h4>
+                            <p>Система мультиплеера позволяет присоединяться к другим игрокам для совместного прохождения или вторгаться в их миры для PvP-сражений. Новые ковенанты и механики взаимодействия.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Сюжет</h3>
+                    <p>В мире, где Первое Пламя угасает, и эпоха огня подходит к концу, Повелитель Пепла должен вернуться из могилы. Вас ждет путешествие по руинам Лордрана, где вы встретите последних повелителей циндии, каждый из которых отказывается от своей доли души огня. Соберите их души, воспламените Первое Пламя и предотвратите наступление эпохи тьмы.</p>
+                    
+                    <div class="system-requirements">
+                        <h3>Включает:</h3>
+                        <ul>
+                            <li>Основная игра Dark Souls III</li>
+                            <li>DLC "Пепел Арианделя" (Ashes of Ariandel)</li>
+                            <li>DLC "Окольцованный город" (The Ringed City)</li>
+                            <li>Мультиплеер до 6 игроков</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Системные требования -->
+            <div class="tab-content" id="requirements">
+                <h2>Системные требования</h2>
+                <div class="requirements-grid">
+                    <div class="requirements-category">
+                        <h4>Минимальные требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 7 SP1 64bit, Windows 8.1 64bit</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core i3-2100 / AMD® FX-6300</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">4 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">NVIDIA® GeForce GTX 750 Ti / ATI Radeon HD 7950</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">25 GB</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirements-category">
+                        <h4>Рекомендуемые требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 10 64bit</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core i7-3770 / AMD® FX-8350</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">8 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">NVIDIA® GeForce GTX 970 / ATI Radeon R9 series</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">25 GB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Скриншоты -->
+            <div class="tab-content" id="screenshots">
+                <h2>Скриншоты</h2>
+                <div class="screenshots">
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Бой с рыцарем">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Локации игры">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Эпический босс">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1511376777868-611b54f68947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Оружие и доспехи">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Отзывы -->
+            <div class="tab-content" id="reviews">
+                <div class="reviews-section">
+                    <h2>Отзывы игроков</h2>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">ВЗ</div>
+                                <div>
+                                    <div class="user-name">Виктор Захаров</div>
+                                    <div class="review-date">8 ноября 2024</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Идеальное завершение трилогии! Графика стала значительно лучше, боевая система усовершенствована, боссы эпичные и запоминающиеся. DLC "Окольцованный город" - один из лучших допов в истории игр.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">НВ</div>
+                                <div>
+                                    <div class="user-name">Надежда Воронова</div>
+                                    <div class="review-date">22 октября 2024</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Сложная, но невероятно вознаграждающая игра. Музыка, атмосфера, дизайн уровней - все на высшем уровне. Немного разочаровала линейность по сравнению с предыдущими частями, но в целом - шедевр.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-comment"></i>
+                        Показать все 56,892 отзывов
+                    </button>
+                </div>
+            </div>
+            
+            <!-- DLC -->
+            <div class="tab-content" id="dlc">
+                <h2>Дополнения</h2>
+                <div class="game-features">
+                    <div class="feature-item">
+                        <h4>Ashes of Ariandel</h4>
+                        <p>Отправьтесь в заснеженные земли Арианделя, чтобы раскрыть тайну, скрытую за морозом. Новые локации, оружие, заклинания и боссы.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">599 ₽</span>
+                            <button class="btn btn-primary btn-sm">Купить</button>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <h4>The Ringed City</h4>
+                        <p>Финал саги Dark Souls. Путешествие в Окольцованный город - последнее пристанище пигмеев. Самые сложные боссы в серии.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">799 ₽</span>
+                            <button class="btn btn-primary btn-sm">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Похожие игры -->
+    <section class="related-games">
+        <div class="game-container">
+            <h2>Похожие игры</h2>
+            <div class="games-carousel">
+                <!-- Карточка похожей игры 1 -->
+                <div class="game-card" onclick="window.location.href='page4.html'">
+                    <div class="game-img">
+                        <i class="fas fa-mask"></i>
+                        <div class="game-badge">Новинка</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>Elden Ring</h3>
+                        <div class="game-info">
+                            <span>RPG, Открытый мир</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">3 499 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 2 -->
+                <div class="game-card" onclick="window.location.href='page1.html'">
+                    <div class="game-img">
+                        <i class="fas fa-crown"></i>
+                        <div class="game-badge">-49%</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>The Witcher 3</h3>
+                        <div class="game-info">
+                            <span>RPG, Фэнтези</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">1 799 ₽</span>
+                                <span class="old-price">3 499 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 3 -->
+                <div class="game-card" onclick="window.location.href='page9.html'">
+                    <div class="game-img">
+                        <i class="fas fa-bug"></i>
+                        <div class="game-badge">-30%</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>Hollow Knight</h3>
+                        <div class="game-info">
+                            <span>Метроидвания</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">699 ₽</span>
+                                <span class="old-price">999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MysteryGame</h3>
+                    <p>Откройте мир загадочных игр и неразгаданных тайн. Присоединяйтесь к нашему сообществу любителей мистики и головоломок!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Все игры</a></li>
+                        <li><a href="#">Новые релизы</a></li>
+                        <li><a href="#">Предзаказы</a></li>
+                        <li><a href="#">Скидки</a></li>
+                        <li><a href="#">Бесплатные игры</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Возвраты</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">Связаться с нами</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>О компании</h3>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                        <li><a href="#">Пресса</a></li>
+                        <li><a href="#">Блог</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MysteryGame. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+
+        // Проверяем сохраненную тему
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        // Обработчик клика
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Управление табами
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Убираем активный класс у всех кнопок и контента
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Добавляем активный класс текущей кнопке и соответствующему контенту
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Модальное окно для видео
+        const posterContainer = document.getElementById('posterContainer');
+        const videoModal = document.getElementById('videoModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const videoPlayer = document.getElementById('videoPlayer');
+
+        posterContainer.addEventListener('click', () => {
+            videoModal.style.display = 'block';
+            // Здесь можно загрузить реальное видео
+            videoPlayer.innerHTML = `
+                <iframe width="100%" height="100%" 
+                        src="https://www.youtube.com/embed/_zDZYrIUgKE" 
+                        title="Dark Souls III Трейлер" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>`;
+        });
+
+        modalOverlay.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+
+        function closeModal() {
+            videoModal.style.display = 'none';
+            // Останавливаем видео при закрытии
+            const iframe = videoPlayer.querySelector('iframe');
+            if (iframe) {
+                iframe.src = iframe.src;
+            }
+        }
+
+        // Переключение вариантов видео
+        document.querySelectorAll('.video-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.video-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                const videoType = option.getAttribute('data-video');
+                if (videoType === 'trailer') {
+                    videoPlayer.innerHTML = `
+                        <iframe width="100%" height="100%" 
+                                src="https://www.youtube.com/embed/_zDZYrIUgKE" 
+                                title="Dark Souls III Трейлер" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>`;
+                } else if (videoType === 'bossfight') {
+                    videoPlayer.innerHTML = `
+                        <iframe width="100%" height="100%" 
+                                src="https://www.youtube.com/embed/U6uyuIQYlfY" 
+                                title="Dark Souls III Бой с боссом" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

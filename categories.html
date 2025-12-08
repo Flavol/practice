@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тайны и Загадки - MysteryGame</title>
+    <script src="animation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="theme-switcher">
+        <button class="theme-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mask"></i>
+                    <span>MysteryGame</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="magazine.html">Магазин</a></li>
+                        <li class="active"><a href="categories.html">Категории</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Hero Section -->
+    <section class="category-hero">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <div class="category-info">
+                    <h1>Тайны и Загадки</h1>
+                    <p class="category-description">Раскройте секреты и решите головоломки в самых загадочных играх. Исследуйте таинственные места, находите скрытые подсказки и разгадывайте сложные ребусы.</p>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">128</span>
+                            <span class="stat-label">игр в категории</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">4.7</span>
+                            <span class="stat-label">средний рейтинг</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">-40%</span>
+                            <span class="stat-label">максимальная скидка</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<div id="tsparticles"></div>
+
+    <section class="section filter-section">
+        <div class="container">
+            <div class="filter-content">
+                <div class="filter-header">
+                    <h2>Фильтры</h2>
+                    <button class="btn btn-outline filter-reset">Сбросить все</button>
+                </div>
+                <div class="filters">
+                    <div class="filter-group">
+                        <h3>Цена</h3>
+                        <div class="price-slider">
+                            <div class="slider-track"></div>
+                            <input type="range" min="0" max="100" value="0" class="range-min">
+                            <input type="range" min="0" max="100" value="100" class="range-max">
+                        </div>
+                        <div class="price-values">
+                            <span>0 ₽</span>
+                            <span>5000 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Жанры</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" checked>
+                                <span>Детектив</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox">
+                                <span>Триллер</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" checked>
+                                <span>Приключения</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox">
+                                <span>Научная фантастика</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox">
+                                <span>Исторический</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Платформа</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" checked>
+                                <span>PC</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox">
+                                <span>PlayStation</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox">
+                                <span>Xbox</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox">
+                                <span>Nintendo Switch</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Сортировка</h3>
+                        <select class="sort-select">
+                            <option value="popular">По популярности</option>
+                            <option value="rating">По рейтингу</option>
+                            <option value="price-low">Цена: по возрастанию</option>
+                            <option value="price-high">Цена: по убыванию</option>
+                            <option value="new">Сначала новые</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Games in Category -->
+    <section class="section category-games">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Игры в категории</h2>
+                <p class="section-subtitle">Найдено 128 игр в категории "Тайны и Загадки"</p>
+            </div>
+            
+            <div class="games-grid">
+                <!-- Game 1 -->
+                <div class="game-card-large">
+                    <div class="game-img-large">
+                        <i class="fas fa-mask"></i>
+                        <div class="game-badge">-30%</div>
+                    </div>
+                    <div class="game-content-large">
+                        <h3 class="game-title">Shadow Enigma</h3>
+                        <div class="game-info">
+                            <span class="game-genre">Детектив, Приключения</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="game-description">Раскройте тайны древнего ордена в этом захватывающем детективном приключении. Исследуйте загадочные локации и находите скрытые улики.</p>
+                        <div class="game-tags">
+                            <span class="tag">Загадки</span>
+                            <span class="tag">Детектив</span>
+                            <span class="tag">Приключения</span>
+                        </div>
+                        <div class="game-price-large">
+                            <div class="price-info">
+                                <span class="price">2 799 ₽</span>
+                                <span class="old-price">3 999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="game-card-large">
+                    <div class="game-img-large">
+                        <i class="fas fa-eye"></i>
+                        <div class="game-badge">Новинка</div>
+                    </div>
+                    <div class="game-content-large">
+                        <h3 class="game-title">The Lost Prophecy</h3>
+                        <div class="game-info">
+                            <span class="game-genre">Мистика, RPG</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="game-description">Древнее пророчество предсказывает конец света. Только вам под силу разгадать его секрет и предотвратить катастрофу.</p>
+                        <div class="game-tags">
+                            <span class="tag">Мистика</span>
+                            <span class="tag">Пророчество</span>
+                            <span class="tag">RPG</span>
+                        </div>
+                        <div class="game-price-large">
+                            <div class="price-info">
+                                <span class="price">3 499 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="game-card-large">
+                    <div class="game-img-large">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="game-content-large">
+                        <h3 class="game-title">Cryptic Chambers</h3>
+                        <div class="game-info">
+                            <span class="game-genre">Головоломка, Приключения</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="game-description">Застряли в серии таинственных комнат. Чтобы выбраться, вам нужно решить сложные головоломки и найти скрытые ключи.</p>
+                        <div class="game-tags">
+                            <span class="tag">Головоломка</span>
+                            <span class="tag">Логика</span>
+                            <span class="tag">Приключения</span>
+                        </div>
+                        <div class="game-price-large">
+                            <div class="price-info">
+                                <span class="price">1 999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 4 -->
+                <div class="game-card-large">
+                    <div class="game-img-large">
+                        <i class="fas fa-scroll"></i>
+                        <div class="game-badge">Хит</div>
+                    </div>
+                    <div class="game-content-large">
+                        <h3 class="game-title">Ancient Secrets</h3>
+                        <div class="game-info">
+                            <span class="game-genre">Тайна, Исторический</span>
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="game-description">Исследуйте древние цивилизации и раскройте их самые охраняемые секреты в этой эпической исторической загадке.</p>
+                        <div class="game-tags">
+                            <span class="tag">История</span>
+                            <span class="tag">Археология</span>
+                            <span class="tag">Тайны</span>
+                        </div>
+                        <div class="game-price-large">
+                            <div class="price-info">
+                                <span class="price">3 149 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Category Features -->
+    <section class="section category-features">
+        <div class="container">
+            <h2 class="section-title">Особенности категории "Тайны и Загадки"</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Исследование</h3>
+                    <p>Исследуйте детально проработанные миры, наполненные скрытыми подсказками и секретами.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Головоломки</h3>
+                    <p>Решайте сложные головоломки и логические задачи, чтобы продвигаться по сюжету.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Сюжет</h3>
+                    <p>Погрузитесь в захватывающие истории с неожиданными поворотами и развязками.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Сообщество</h3>
+                    <p>Присоединяйтесь к сообществу любителей загадок, делитесь теориями и находите решения вместе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Получайте новости о загадочных играх!</h2>
+            <p>Подпишитесь на рассылку и будьте первыми, кто узнает о новых релизах в категории "Тайны и Загадки"</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Ваш email">
+                <button>Подписаться</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MysteryGame</h3>
+                    <p>Откройте мир загадочных игр и неразгаданных тайн. Присоединяйтесь к нашему сообществу любителей мистики и головоломок!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Все игры</a></li>
+                        <li><a href="#">Новые релизы</a></li>
+                        <li><a href="#">Предзаказы</a></li>
+                        <li><a href="#">Скидки</a></li>
+                        <li><a href="#">Бесплатные игры</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Возвраты</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">Связаться с нами</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="#">Тайны и Загадки</a></li>
+                        <li><a href="#">Мистические RPG</a></li>
+                        <li><a href="#">Хоррор-тайны</a></li>
+                        <li><a href="#">Головоломки</a></li>
+                        <li><a href="#">Все категории</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MysteryGame. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+const icon = themeToggle.querySelector('i');
+
+// Проверяем сохраненную тему
+const currentTheme = localStorage.getItem('theme') || 'light';
+document.body.setAttribute('data-theme', currentTheme);
+updateIcon(currentTheme);
+
+// Обработчик клика
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.body.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    document.body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateIcon(newTheme);
+});
+
+function updateIcon(theme) {
+    if (theme === 'dark') {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+    } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+    }
+}
+
+
+tsParticles.load("tsparticles", {
+    particles: {
+        number: { value: 500, density: { enable: true, value_area: 800 } },
+        color: { value: "#9c27b0" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: false }, // убираем линии-связи
+        move: {
+            enable: true,
+            speed: 2, // Скорость движения
+            direction: "none",
+            random: true,
+            out_mode: "out",
+            bounce: false
+        }
+    },
+    interactivity: { events: { onhover: { enable: false } } }, // отключаем взаимодействие
+    retina_detect: true
+});
+    </script>
+</body>
+</html>

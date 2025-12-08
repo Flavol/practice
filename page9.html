@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hollow Knight - Магазин игр</title>
+    <script src="animation.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="theme-switcher">
+        <button class="theme-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mask"></i>
+                    <span>MysteryGame</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="magazine.html">Магазин</a></li>
+                        <li><a href="categories.html">Категории</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section игры -->
+<section class="game-hero">
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-poster">
+                <div class="poster-container" id="posterContainer">
+                    <img src="https://images.unsplash.com/photo-1511376777868-611b54f68947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Hollow Knight"
+                         class="poster-image">
+                    <div class="poster-overlay">
+                        <button class="play-btn" id="playTrailerBtn">
+                            <i class="fas fa-play"></i>
+                            <span>Смотреть трейлер</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="poster-hint">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Нажмите на изображение для просмотра видео</span>
+                </div>
+            </div>
+            <div class="game-info">
+                <h1 class="game-title">Hollow Knight</h1>
+                <p class="game-subtitle">Классическая 2D-экшн-адвенчура в темном, захватывающем мире насекомых</p>
+                
+                <div class="game-rating-large">
+                    <i class="fas fa-star"></i>
+                    <span>4.8/5.0</span>
+                    <span class="rating-count">(98,743 отзывов)</span>
+                </div>
+                
+                <div class="game-meta">
+                    <div class="game-meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>Метроидвания, Платформер, Приключение</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Дата выхода: 24 февраля 2017</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Разработчик: Team Cherry</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Платформы: PC, PS4, Xbox One, Switch</span>
+                    </div>
+                </div>
+                
+                <div class="game-description">
+                    <p>Спуститесь в мир Халлоунеста! Это богатое руинами королевство насекомых и героев ждет вас в эпическом приключении под землей.</p>
+                </div>
+                
+                <div class="game-price-section">
+                    <div class="game-price-large">
+                        <div>
+                            <span class="price-main">699 ₽</span>
+                            <span class="price-old">999 ₽</span>
+                            <span class="price-discount">-30%</span>
+                        </div>
+                        <div class="game-meta-item">
+                            <i class="fas fa-download"></i>
+                            <span>~9 GB</span>
+                        </div>
+                    </div>
+                    <p class="game-note">Включает 4 бесплатных DLC: Hidden Dreams, The Grimm Troupe, Lifeblood, Godmaster</p>
+                    
+                    <div class="game-actions">
+                        <button class="btn btn-primary btn-lg">
+                            <i class="fas fa-shopping-cart"></i>
+                            В корзину
+                        </button>
+                        <button class="btn btn-wishlist">
+                            <i class="far fa-heart"></i>
+                            В избранное
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-gift"></i>
+                            Подарить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="video-modal" id="videoModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="video-container">
+            <div class="video-player" id="videoPlayer">
+                <div class="video-placeholder">
+                    <p>Загрузка видео...</p>
+                </div>
+            </div>
+        </div>
+        <div class="video-info">
+            <h3>Геймплей Hollow Knight</h3>
+            <div class="video-options">
+                <button class="video-option active" data-video="trailer">Трейлер</button>
+                <button class="video-option" data-video="bossfight">Бой с боссом</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <section class="game-content">
+        <div class="game-container">
+            <div class="game-tabs">
+                <button class="tab-btn active" data-tab="description">Описание</button>
+                <button class="tab-btn" data-tab="requirements">Системные требования</button>
+                <button class="tab-btn" data-tab="screenshots">Скриншоты</button>
+                <button class="tab-btn" data-tab="reviews">Отзывы</button>
+                <button class="tab-btn" data-tab="dlc">DLC</button>
+            </div>
+            
+            <div class="tab-content active" id="description">
+                <div class="game-description">
+                    <h2>О игре</h2>
+                    <p>Hollow Knight — это эпическое приключение в жанре экшн-адвенчуры, выполненное в стиле классических 2D-платформеров. Вы — безымянный рыцарь, спускающийся в глубины древнего королевства Халлоунест, населенного насекомыми и таящего множество тайн.</p>
+                    
+                    <h3>Особенности игры</h3>
+                    <div class="game-features">
+                        <div class="feature-item">
+                            <h4>Огромный подземный мир</h4>
+                            <p>Исследуйте обширные взаимосвязанные миры заброшенных шахт, лесов и городов. Откройте более 150 уникальных локаций с их собственными тайнами и опасностями.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Стиль и атмосфера</h4>
+                            <p>Потрясающая визуальная эстетика, созданная вручную в черно-белых тонах с акцентами цвета. Захватывающая атмосфера и меланхоличная музыка создают неповторимое настроение.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Динамичные бои</h4>
+                            <p>Сражайтесь с более чем 140 видами врагов и 30 эпическими боссами. Осваивайте новые умения и способности по мере прохождения.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Эволюционный геймплей</h4>
+                            <p>Открывайте новые способности, которые позволяют достигать ранее недоступных областей. Собирайте чары, которые изменяют ваши навыки и стиль игры.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Сюжет</h3>
+                    <p>Халлоунест когда-то был процветающим королевством насекомых, но теперь лежит в руинах, поглощенный заразой. Вы, безымянный рыцарь, должны исследовать это подземное царство, раскрыть его секреты и противостоять древнему злу, угрожающему всему живому.</p>
+                    
+                    <div class="system-requirements">
+                        <h3>Включает:</h3>
+                        <ul>
+                            <li>Основная игра Hollow Knight</li>
+                            <li>4 бесплатных DLC: Hidden Dreams, The Grimm Troupe, Lifeblood, Godmaster</li>
+                            <li>Более 40 часов основного контента</li>
+                            <li>5 разных концовок</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Системные требования -->
+            <div class="tab-content" id="requirements">
+                <h2>Системные требования</h2>
+                <div class="requirements-grid">
+                    <div class="requirements-category">
+                        <h4>Минимальные требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 7 (64-bit)</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core 2 Duo E5200</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">4 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">GeForce 9800GTX+ (1GB)</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">9 GB</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirements-category">
+                        <h4>Рекомендуемые требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 10 (64-bit)</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core i5</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">8 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">GeForce GTX 560</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">9 GB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Скриншоты -->
+            <div class="tab-content" id="screenshots">
+                <h2>Скриншоты</h2>
+                <div class="screenshots">
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1511376777868-611b54f68947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Главный герой">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1531315630201-bb15abeb1653?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Исследование мира">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Бой с боссом">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Локации">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Отзывы -->
+            <div class="tab-content" id="reviews">
+                <div class="reviews-section">
+                    <h2>Отзывы игроков</h2>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">АМ</div>
+                                <div>
+                                    <div class="user-name">Анна Михайлова</div>
+                                    <div class="review-date">3 января 2025</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Одна из лучших игр в жанре метроидвания! Провела в ней более 100 часов и до сих пор нахожу новые секреты. Атмосфера, музыка, дизайн уровней — все на высшем уровне. Сложность идеально сбалансирована.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">СП</div>
+                                <div>
+                                    <div class="user-name">Сергей Попов</div>
+                                    <div class="review-date">15 декабря 2024</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Невероятная игра за свои деньги. Мир огромный и взаимосвязанный, сражения напряженные, боссы запоминающиеся. Особенно впечатлили бесплатные DLC, которые добавили десятки часов контента.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-comment"></i>
+                        Показать все 98,743 отзывов
+                    </button>
+                </div>
+            </div>
+            
+            <!-- DLC -->
+            <div class="tab-content" id="dlc">
+                <h2>Дополнения</h2>
+                <div class="game-features">
+                    <div class="feature-item">
+                        <h4>Godmaster</h4>
+                        <p>Финальное дополнение с режимом испытаний богов. Сразитесь с усиленными версиями всех боссов в эпических испытаниях.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">Бесплатно</span>
+                            <button class="btn btn-primary btn-sm">Установить</button>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <h4>The Grimm Troupe</h4>
+                        <p>Темное дополнение о странствующем цирке кошмаров. Новый сюжет, боссы и способности.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">Бесплатно</span>
+                            <button class="btn btn-primary btn-sm">Установить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Похожие игры -->
+    <section class="related-games">
+        <div class="game-container">
+            <h2>Похожие игры</h2>
+            <div class="games-carousel">
+                <!-- Карточка похожей игры 1 -->
+                <div class="game-card" onclick="window.location.href='game6.html'">
+                    <div class="game-img">
+                        <i class="fas fa-feather"></i>
+                        <div class="game-badge">Новинка</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>Ancient Secrets</h3>
+                        <div class="game-info">
+                            <span>Платформер, Инди</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">799 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 2 -->
+                <div class="game-card" onclick="window.location.href='game7.html'">
+                    <div class="game-img">
+                        <i class="fas fa-compass"></i>
+                        <div class="game-badge">Хит</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>The Lost Prophecy</h3>
+                        <div class="game-info">
+                            <span>Платформер, Приключение</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">899 ₽</span>
+                                <span class="old-price">1 299 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 3 -->
+                <div class="game-card" onclick="window.location.href='game8.html'">
+                    <div class="game-img">
+                        <i class="fas fa-skull-crossbones"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3>Shadow Enigma</h3>
+                        <div class="game-info">
+                            <span>Rogue-like, Экшен</span>
+                            <span><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MysteryGame</h3>
+                    <p>Откройте мир загадочных игр и неразгаданных тайн. Присоединяйтесь к нашему сообществу любителей мистики и головоломок!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Все игры</a></li>
+                        <li><a href="#">Новые релизы</a></li>
+                        <li><a href="#">Предзаказы</a></li>
+                        <li><a href="#">Скидки</a></li>
+                        <li><a href="#">Бесплатные игры</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Возвраты</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">Связаться с нами</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>О компании</h3>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                        <li><a href="#">Пресса</a></li>
+                        <li><a href="#">Блог</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MysteryGame. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+
+        // Проверяем сохраненную тему
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        // Обработчик клика
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Управление табами
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Убираем активный класс у всех кнопок и контента
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Добавляем активный класс текущей кнопке и соответствующему контенту
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Модальное окно для видео
+        const posterContainer = document.getElementById('posterContainer');
+        const videoModal = document.getElementById('videoModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const videoPlayer = document.getElementById('videoPlayer');
+
+        posterContainer.addEventListener('click', () => {
+            videoModal.style.display = 'block';
+            // Здесь можно загрузить реальное видео
+            videoPlayer.innerHTML = `
+                <iframe width="100%" height="100%" 
+                        src="https://www.youtube.com/embed/UAO2urG23S4" 
+                        title="Hollow Knight Трейлер" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>`;
+        });
+
+        modalOverlay.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+
+        function closeModal() {
+            videoModal.style.display = 'none';
+            // Останавливаем видео при закрытии
+            const iframe = videoPlayer.querySelector('iframe');
+            if (iframe) {
+                iframe.src = iframe.src;
+            }
+        }
+
+        // Переключение вариантов видео
+        document.querySelectorAll('.video-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.video-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                const videoType = option.getAttribute('data-video');
+                if (videoType === 'trailer') {
+                    videoPlayer.innerHTML = `
+                        <iframe width="100%" height="100%" 
+                                src="https://www.youtube.com/embed/UAO2urG23S4" 
+                                title="Hollow Knight Трейлер" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>`;
+                } else if (videoType === 'bossfight') {
+                    videoPlayer.innerHTML = `
+                        <iframe width="100%" height="100%" 
+                                src="https://www.youtube.com/embed/MXLsXgYvMq0" 
+                                title="Hollow Knight Бой с боссом" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

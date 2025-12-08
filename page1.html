@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MysteryGame - Магазин игр</title>
+    <script src="animation.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="theme-switcher">
+        <button class="theme-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mask"></i>
+                    <span>MysteryGame</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="magazine.html">Магазин</a></li>
+                        <li><a href="categories.html">Категории</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section игры -->
+<!-- Hero Section игры -->
+<section class="game-hero">
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-poster">
+                <div class="poster-container" id="posterContainer">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="The Witcher 3: Wild Hunt"
+                         class="poster-image">
+                    <div class="poster-overlay">
+                        <button class="play-btn" id="playTrailerBtn">
+                            <i class="fas fa-play"></i>
+                            <span>Смотреть трейлер</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="poster-hint">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Нажмите на изображение для просмотра видео</span>
+                </div>
+            </div>
+            <div class="game-info">
+                <h1 class="game-title">The Witcher 3: Wild Hunt</h1>
+                <p class="game-subtitle">Последняя глава легендарной саги о ведьмаке Геральте из Ривии</p>
+                
+                <div class="game-rating-large">
+                    <i class="fas fa-star"></i>
+                    <span>4.9/5.0</span>
+                    <span class="rating-count">(48,726 отзывов)</span>
+                </div>
+                
+                <div class="game-meta">
+                    <div class="game-meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>RPG, Приключения, Фэнтези</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Дата выхода: 19 мая 2015</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Разработчик: CD PROJEКТ RED</span>
+                    </div>
+                    <div class="game-meta-item">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Платформы: PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch</span>
+                    </div>
+                </div>
+                
+                <div class="game-description">
+                    <p>Бестселлер среди RPG с открытым миром и обладатель более 800 наград. Игра года по версии The Game Awards 2015.</p>
+                </div>
+                
+                <div class="game-price-section">
+                    <div class="game-price-large">
+                        <div>
+                            <span class="price-main">1 799 ₽</span>
+                            <span class="price-old">3 499 ₽</span>
+                            <span class="price-discount">-49%</span>
+                        </div>
+                        <div class="game-meta-item">
+                            <i class="fas fa-download"></i>
+                            <span>~50 GB</span>
+                        </div>
+                    </div>
+                    <p class="game-note">Скидка действует до 31 декабря 2024 года</p>
+                    
+                    <div class="game-actions">
+                        <button class="btn btn-primary btn-lg">
+                            <i class="fas fa-shopping-cart"></i>
+                            В корзину
+                        </button>
+                        <button class="btn btn-wishlist">
+                            <i class="far fa-heart"></i>
+                            В избранное
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-gift"></i>
+                            Подарить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="video-modal" id="videoModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="video-container">
+            <div class="video-player" id="videoPlayer">
+                <div class="video-placeholder">
+                    <p>Загрузка видео...</p>
+                </div>
+            </div>
+        </div>
+        <div class="video-info">
+            <h3>Геймплей The Witcher 3: Wild Hunt</h3>
+            <div class="video-options">
+                <button class="video-option active" data-video="trailer">Трейлер</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <section class="game-content">
+        <div class="game-container">
+            <div class="game-tabs">
+                <button class="tab-btn active" data-tab="description">Описание</button>
+                <button class="tab-btn" data-tab="requirements">Системные требования</button>
+                <button class="tab-btn" data-tab="screenshots">Скриншоты</button>
+                <button class="tab-btn" data-tab="reviews">Отзывы</button>
+                <button class="tab-btn" data-tab="dlc">DLC и Дополнения</button>
+            </div>
+            
+            <div class="tab-content active" id="description">
+                <div class="game-description">
+                    <h2>О игре</h2>
+                    <p>Ведьмак Геральт из Ривии — наемный охотник на чудовищ. Он только что оправился от ран, полученных в битве, но мир, который заслуживает покоя, не дает о себе забыть. Геральту предстоит отправиться в долгое путешествие по разоренным войной землям, чтобы найти дитя-изгоя — живое оружие, которое может изменить облик этого мира.</p>
+                    
+                    <h3>Особенности игры</h3>
+                    <div class="game-features">
+                        <div class="feature-item">
+                            <h4>Огромный открытый мир</h4>
+                            <p>Исследуйте сказочно красивые, необъятные и живущие своей жизнью земли: вольные города, пиратские острова и опасные горные перевалы.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Незабываемые персонажи</h4>
+                            <p>Встречайтесь с интригующими персонажами, полюбившимися по книгам, и с новыми героями, каждый со своей историей.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Выбор и последствия</h4>
+                            <p>Принимайте трудные решения и наблюдайте за их последствиями в постоянно меняющемся мире.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Тактические сражения</h4>
+                            <p>Сражайтесь с грозными противниками, используя широкий арсенал оружия, бомб, зелий и боевых приемов.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Сюжет</h3>
+                    <p>Империя Нильфгаард напала на королевства Севера. Геральт, ища Йеннифэр, свою давнюю любовь, вновь оказывается в центре бушующей войны. Однако его поиски приводят его к куда более важной цели — дитя Предназначения, которое может либо спасти, либо уничтожить этот мир.</p>
+                    
+                    <div class="system-requirements">
+                        <h3>Включает:</h3>
+                        <ul>
+                            <li>Основная игра The Witcher 3: Wild Hunt</li>
+                            <li>16 бесплатных DLC</li>
+                            <li>Дополнение "Каменные сердца" (Hearts of Stone)</li>
+                            <li>Дополнение "Кровь и вино" (Blood and Wine)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Системные требования -->
+            <div class="tab-content" id="requirements">
+                <h2>Системные требования</h2>
+                <div class="requirements-grid">
+                    <div class="requirements-category">
+                        <h4>Минимальные требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 7/8/10 (64-bit)</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core i5-2500K 3.3GHz или AMD Phenom II X4 940</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">6 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">NVIDIA GeForce GTX 660 или AMD Radeon HD 7870</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">50 GB</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirements-category">
+                        <h4>Рекомендуемые требования</h4>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Операционная система</div>
+                            <div class="requirement-value">Windows 10 (64-bit)</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Процессор</div>
+                            <div class="requirement-value">Intel Core i7-3770 3.4GHz или AMD FX-8350 4GHz</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Оперативная память</div>
+                            <div class="requirement-value">8 GB ОЗУ</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Видеокарта</div>
+                            <div class="requirement-value">NVIDIA GeForce GTX 770 или AMD Radeon R9 290</div>
+                        </div>
+                        <div class="requirement-item">
+                            <div class="requirement-label">Место на диске</div>
+                            <div class="requirement-value">50 GB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Скриншоты -->
+            <div class="tab-content" id="screenshots">
+                <h2>Скриншоты</h2>
+                <div class="screenshots">
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Геральт в бою">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1531315630201-bb15abeb1653?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Открытый мир">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Диалоги с персонажами">
+                    </div>
+                    <div class="screenshot">
+                        <img src="https://images.unsplash.com/photo-1511376777868-611b54f68947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Монстры и существа">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Отзывы -->
+            <div class="tab-content" id="reviews">
+                <div class="reviews-section">
+                    <h2>Отзывы игроков</h2>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">АВ</div>
+                                <div>
+                                    <div class="user-name">Алексей Воронов</div>
+                                    <div class="review-date">12 ноября 2024</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Потрясающая игра! Провел в ней более 200 часов и до сих пор нахожу новые квесты и локации. Сюжет затягивает с первых минут, персонажи проработаны до мелочей. Однозначно must-play для всех любителей RPG.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <div class="user-avatar">МК</div>
+                                <div>
+                                    <div class="user-name">Мария Ковалева</div>
+                                    <div class="review-date">5 октября 2024</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-text">
+                            <p>Отличная игра, но есть небольшие проблемы с оптимизацией на некоторых системах. В остальном - шедевр. Музыка, графика, сюжет - все на высшем уровне. DLC "Кровь и вино" просто потрясающее!</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-comment"></i>
+                        Показать все 48,726 отзывов
+                    </button>
+                </div>
+            </div>
+            
+            <!-- DLC и дополнения -->
+            <div class="tab-content" id="dlc">
+                <h2>Дополнения</h2>
+                <div class="game-features">
+                    <div class="feature-item">
+                        <h4>Каменные сердца (Hearts of Stone)</h4>
+                        <p>Новое приключение продолжительностью более 10 часов. Новые персонажи, монстры и романтические отношения.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">599 ₽</span>
+                            <button class="btn btn-primary btn-sm">Купить</button>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Кровь и вино (Blood and Wine)</h4>
+                        <p>Огромное дополнение с более чем 20 часами игрового процесса. Новый регион Туссент, новые задания и механики.</p>
+                        <div class="game-price-large" style="margin-top: 1rem;">
+                            <span class="price-main">799 ₽</span>
+                            <button class="btn btn-primary btn-sm">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Похожие игры -->
+    <section class="related-games">
+        <div class="game-container">
+            <h2>Похожие игры</h2>
+            <div class="games-carousel">
+                <!-- Карточка похожей игры 1 -->
+                <div class="game-card" onclick="window.location.href='page2.html'">
+                    <div class="game-img">
+                        <i class="fas fa-dragon"></i>
+                        <div class="game-badge">-20%</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>Cyberpunk 2077</h3>
+                        <div class="game-info">
+                            <span>RPG, Киберпанк</span>
+                            <span><i class="fas fa-star"></i> 4.5</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">2 399 ₽</span>
+                                <span class="old-price">2 999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 2 -->
+                <div class="game-card" onclick="window.location.href='page3.html'">
+                    <div class="game-img">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3>Dark Souls III</h3>
+                        <div class="game-info">
+                            <span>RPG, Сложная</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">1 999 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка похожей игры 3 -->
+                <div class="game-card" onclick="window.location.href='page4.html'">
+                    <div class="game-img">
+                        <i class="fas fa-mask"></i>
+                        <div class="game-badge">Хит</div>
+                    </div>
+                    <div class="game-content">
+                        <h3>Elden Ring</h3>
+                        <div class="game-info">
+                            <span>RPG, Открытый мир</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="game-price">
+                            <div>
+                                <span class="price">3 499 ₽</span>
+                            </div>
+                            <button class="btn btn-primary">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MysteryGame</h3>
+                    <p>Откройте мир загадочных игр и неразгаданных тайн. Присоединяйтесь к нашему сообществу любителей мистики и головоломок!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Все игры</a></li>
+                        <li><a href="#">Новые релизы</a></li>
+                        <li><a href="#">Предзаказы</a></li>
+                        <li><a href="#">Скидки</a></li>
+                        <li><a href="#">Бесплатные игры</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Возвраты</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">Связаться с нами</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>О компании</h3>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                        <li><a href="#">Пресса</a></li>
+                        <li><a href="#">Блог</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MysteryGame. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+
+
+
+
+        // Переключение темы
+const themeToggle = document.getElementById('themeToggle');
+const icon = themeToggle.querySelector('i');
+
+// Проверяем сохраненную тему
+const currentTheme = localStorage.getItem('theme') || 'light';
+document.body.setAttribute('data-theme', currentTheme);
+updateIcon(currentTheme);
+
+// Обработчик клика
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.body.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    document.body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateIcon(newTheme);
+});
+
+function updateIcon(theme) {
+    if (theme === 'dark') {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+    } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+    }
+}
+    </script>
+</body>
+</html>
